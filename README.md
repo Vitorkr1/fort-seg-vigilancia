@@ -1,6 +1,6 @@
-# Fort Seg Vigilância
+# FortSeg Vigilância
 
-Site institucional da Fort Seg Vigilância, de São João da Urtiga (RS).
+Site institucional da FortSeg Vigilância, de São João da Urtiga (RS).
 
 ## Executar localmente
 
