@@ -7,4 +7,3 @@ document.querySelector('#quote-form').addEventListener('submit',e=>{e.preventDef
 const trackedLinks=[...document.querySelectorAll('nav a[href^="#"]')];
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){trackedLinks.forEach(link=>{if(link.getAttribute('href')==='#'+entry.target.id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});}});},{rootMargin:'-100px 0px -55% 0px',threshold:0});trackedLinks.forEach(link=>{const section=document.querySelector(link.getAttribute('href'));if(section)observer.observe(section);});}
 
-document.querySelectorAll('.brand-partner').forEach(mark=>{mark.addEventListener('click',()=>{document.querySelectorAll('.brand-partner').forEach(other=>other.classList.remove('is-active'));mark.classList.add('is-active');setTimeout(()=>mark.classList.remove('is-active'),1400);});});
