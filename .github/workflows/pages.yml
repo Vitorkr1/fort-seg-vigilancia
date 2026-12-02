@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -23,6 +24,24 @@ jobs:
         with:
           path: dist
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Aguardar disponibilidade do artefato
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in {1..30}; do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --paginate --jq ".artifacts[] | select(.name == \"$ARTIFACT_NAME\" and .expired == false) | .id" | wc -l)
+            if [ "$count" -eq 1 ]; then
+              echo "Artefato disponível: $ARTIFACT_NAME"
+              exit 0
+            fi
+            echo "Aguardando artefato ($attempt/30): $count encontrado(s)"
+            sleep 10
+          done
+          echo "::error::Artefato não ficou disponível na API"
+          exit 1
       - name: Publicar
         id: deployment
         uses: actions/deploy-pages@v4
