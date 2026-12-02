@@ -90,3 +90,56 @@ article.coverage-city{display:block}
  .coverage-footer .button{width:100%}
 }
 @media(max-width:360px){.coverage-grid{grid-template-columns:1fr}}
+
+@media (max-width: 680px) {
+    header .nav {
+        width: calc(100% - 24px);
+        height: 76px;
+        gap: 8px;
+    }
+
+    header .brand {
+        flex: 1;
+        min-width: 0;
+        gap: 8px;
+    }
+
+    header .brand img {
+        width: 54px;
+        height: 54px;
+    }
+
+    header .brand > span {
+        font-size: clamp(18px, 5.5vw, 24px);
+        letter-spacing: 0;
+    }
+
+    header .brand small {
+        font-size: 9px;
+        letter-spacing: 2.5px;
+    }
+
+    header .menu-toggle {
+        flex-shrink: 0;
+        padding: 10px;
+    }
+
+    .hero-inner,
+    .contact-layout,
+    .location-layout,
+    .about-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wrap {
+        max-width: 100%;
+    }
+
+    img {
+        max-width: 100%;
+    }
+
+    .hero h1 {
+        font-size: clamp(42px, 11vw, 70px);
+    }
+}
